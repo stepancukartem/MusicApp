@@ -8,10 +8,12 @@
 
         public int Duration { get; set; }
 
+        public int ListenCount { get; set; }
+        public string Lyrics { get; set; }
+        public int Rating { get; set; }
+
         public int AlbumId { get; set; }
 
         public Album Album { get; set; }
-
-        public List<Playlist> Playlists { get; set; }
     }
 }

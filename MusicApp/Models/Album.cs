@@ -8,6 +8,8 @@
 
         public int Year { get; set; }
 
+        public int Rating { get; set; }
+
         public string Cover { get; set; }
 
         public int ArtistId { get; set; }

@@ -43,6 +43,9 @@ namespace MusicApp.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
                     b.Property<int>("Year")
                         .HasColumnType("int");
 
@@ -172,30 +175,30 @@ namespace MusicApp.Migrations
                     b.Property<int>("Duration")
                         .HasColumnType("int");
 
+                    b.Property<int>("ListenCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Lyrics")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PlaylistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("AlbumId");
 
+                    b.HasIndex("PlaylistId");
+
                     b.ToTable("Tracks");
-                });
-
-            modelBuilder.Entity("PlaylistTrack", b =>
-                {
-                    b.Property<int>("PlaylistsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TracksId")
-                        .HasColumnType("int");
-
-                    b.HasKey("PlaylistsId", "TracksId");
-
-                    b.HasIndex("TracksId");
-
-                    b.ToTable("PlaylistTrack");
                 });
 
             modelBuilder.Entity("MusicApp.Models.Album", b =>
@@ -247,22 +250,11 @@ namespace MusicApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Album");
-                });
-
-            modelBuilder.Entity("PlaylistTrack", b =>
-                {
                     b.HasOne("MusicApp.Models.Playlist", null)
-                        .WithMany()
-                        .HasForeignKey("PlaylistsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .WithMany("Tracks")
+                        .HasForeignKey("PlaylistId");
 
-                    b.HasOne("MusicApp.Models.Track", null)
-                        .WithMany()
-                        .HasForeignKey("TracksId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("Album");
                 });
 
             modelBuilder.Entity("MusicApp.Models.Album", b =>
@@ -288,6 +280,11 @@ namespace MusicApp.Migrations
             modelBuilder.Entity("MusicApp.Models.Genre", b =>
                 {
                     b.Navigation("Albums");
+                });
+
+            modelBuilder.Entity("MusicApp.Models.Playlist", b =>
+                {
+                    b.Navigation("Tracks");
                 });
 #pragma warning restore 612, 618
         }
