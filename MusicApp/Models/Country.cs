@@ -6,6 +6,6 @@
 
         public string Name { get; set; }
 
-        public List<Artist> Artists { get; set; }
+        public List<Artist> Artists { get; set; } = new();
     }
 }

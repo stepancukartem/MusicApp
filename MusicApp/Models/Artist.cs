@@ -12,6 +12,6 @@
 
         public Country Country { get; set; }
 
-        public List<Album> Albums { get; set; }
+        public List<Album> Albums { get; set; } = new();
     }
 }

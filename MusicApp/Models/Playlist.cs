@@ -12,6 +12,6 @@
 
         public Category Category { get; set; }
 
-        public List<Track> Tracks { get; set; }
+        public List<Track> Tracks { get; set; } = new();
     }
 }
